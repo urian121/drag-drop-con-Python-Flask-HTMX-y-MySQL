@@ -4,3 +4,10 @@ CREATE TABLE IF NOT EXISTS items (
     columna VARCHAR(50) DEFAULT 'pendiente',
     orden INT DEFAULT 0
 );
+
+CREATE TABLE IF NOT EXISTS letras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    valor VARCHAR(1) NOT NULL,
+    columna VARCHAR(50) DEFAULT 'pendiente',
+    orden INT DEFAULT 0
+);

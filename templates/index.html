@@ -3,24 +3,29 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 
 <div class="text-center mb-8">
-  <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-    🔢 Ordenador de Números
-  </h1>
-  <p class="text-gray-400 text-lg">Arrastra los números para ordenarlos de menor a mayor o viceversa</p>
-  <div class="mt-4 flex justify-center space-x-4 text-sm text-gray-500">
+  <p class="text-gray-400 text-lg">Arrastra los elementos para ordenarlos correctamente</p>
+  <div class="mt-4 flex justify-center space-x-6 text-sm text-gray-500">
     <span class="flex items-center">
-      <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-      Menor a Mayor
+      <div class="w-3 h-3 bg-amber-500 rounded-full mr-2"></div>
+      Números: Menor a Mayor / Mayor a Menor
     </span>
     <span class="flex items-center">
-      <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-      Mayor a Menor
+      <div class="w-3 h-3 bg-purple-500 rounded-full mr-2"></div>
+      Letras: Orden Alfabético
     </span>
   </div>
 </div>
 
-<div class="max-w-lg mx-auto">
-  {% include 'components/contenedor_numeros.html' %}
+<div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <!-- Columna de Números -->
+  <div class="max-w-2xl mx-auto">
+    {% include 'components/contenedor_numeros.html' %}
+  </div>
+  
+  <!-- Columna de Letras -->
+  <div class="max-w-2xl mx-auto">
+    {% include 'components/contenedor_letras.html' %}
+  </div>
 </div>
 
 <div id="resultado" class="text-center mt-6"></div>
