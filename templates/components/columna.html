@@ -1,0 +1,21 @@
+<form class="sortable space-y-3" hx-post="/ordenar" hx-trigger="end" hx-target="this" hx-swap="outerHTML">
+  <div class="htmx-indicator text-center text-sm text-blue-400 py-2">
+    <div class="inline-flex items-center">
+      <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+        </path>
+      </svg>
+      Actualizando orden...
+    </div>
+  </div>
+  {% for item in items if item.columna == columna %}
+  <div
+    class="sortable-item p-4 bg-gradient-to-r from-amber-400 to-amber-500 text-black font-bold rounded-xl shadow-lg text-center text-lg hover:shadow-xl transition-all duration-200">
+    <input type='hidden' name='item' value='{{item.id}}' />
+    {{ item.valor }}
+  </div>
+  {% endfor %}
+</form>

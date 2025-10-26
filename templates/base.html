@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordenador AI</title>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <header class="text-center py-6 text-2xl font-bold">⚡ Ordenador AI</header>
+  <main class="flex-1 container mx-auto">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // Implementación mejorada de HTMX para Sortable.js
+    let sortableInstances = new Map();
+
+    function initializeSortable(element) {
+      if (sortableInstances.has(element)) {
+        return; // Ya está inicializado
+      }
+
+      // Verificar si hay elementos desactivados
+      const hasDisabledItems = element.querySelectorAll('.sortable-item-disabled').length > 0;
+
+      var sortableInstance = new Sortable(element, {
+        animation: 150,
+        ghostClass: 'blue-background-class',
+        disabled: hasDisabledItems, // Desactivar si hay elementos desactivados
+
+        // Hacer que el `.htmx-indicator` y elementos desactivados no sean ordenables
+        filter: ".htmx-indicator, .sortable-item-disabled",
+        onMove: function (evt) {
+          return evt.related.className.indexOf('htmx-indicator') === -1 &&
+            evt.related.className.indexOf('sortable-item-disabled') === -1;
+        },
+
+        // Deshabilitar ordenamiento en el evento `end`
+        onEnd: function (evt) {
+          this.option("disabled", true);
+        }
+      });
+
+      sortableInstances.set(element, sortableInstance);
+    }
+
+    function destroySortable(element) {
+      if (sortableInstances.has(element)) {
+        sortableInstances.get(element).destroy();
+        sortableInstances.delete(element);
+      }
+    }
+
+    // Inicializar sortables cuando se carga el contenido
+    htmx.onLoad(function (content) {
+      var sortables = content.querySelectorAll(".sortable");
+      for (var i = 0; i < sortables.length; i++) {
+        initializeSortable(sortables[i]);
+      }
+    });
+
+    // Escuchar eventos HTMX globalmente para re-habilitar sortables
+    document.addEventListener("htmx:afterSwap", function (evt) {
+      // Buscar elementos sortable en el contenido actualizado
+      var sortables = evt.target.querySelectorAll(".sortable");
+      for (var i = 0; i < sortables.length; i++) {
+        var sortable = sortables[i];
+
+        // Destruir instancia anterior si existe
+        destroySortable(sortable);
+
+        // Crear nueva instancia
+        initializeSortable(sortable);
+      }
+    });
+
+    // También escuchar en el documento completo para elementos que se actualizan
+    document.addEventListener("htmx:afterSwap", function (evt) {
+      // Si el elemento actualizado es un sortable, reinicializarlo
+      if (evt.target.classList.contains("sortable")) {
+        destroySortable(evt.target);
+        initializeSortable(evt.target);
+      }
+
+      // Verificar si hay confetti para mostrar
+      const confettiContainer = document.getElementById("confetti-container");
+      if (confettiContainer) {
+        triggerConfetti();
+      }
+    });
+
+    // Función para crear efecto de confetti
+    function triggerConfetti() {
+      const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+      const confettiContainer = document.getElementById("confetti-container");
+
+      if (!confettiContainer) return;
+
+      // Limpiar confetti anterior
+      confettiContainer.innerHTML = '';
+
+      // Crear múltiples confetti
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          createConfettiPiece(colors[Math.floor(Math.random() * colors.length)]);
+        }, i * 20);
+      }
+
+      // Limpiar después de 3 segundos
+      setTimeout(() => {
+        confettiContainer.innerHTML = '';
+      }, 3000);
+    }
+
+    function createConfettiPiece(color) {
+      const confettiContainer = document.getElementById("confetti-container");
+      if (!confettiContainer) return;
+
+      const confetti = document.createElement('div');
+      confetti.style.position = 'absolute';
+      confetti.style.width = '10px';
+      confetti.style.height = '10px';
+      confetti.style.backgroundColor = color;
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.top = '-10px';
+      confetti.style.borderRadius = '50%';
+      confetti.style.pointerEvents = 'none';
+
+      // Animación de caída
+      confetti.style.transition = 'all 3s ease-out';
+      confetti.style.transform = `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`;
+      confetti.style.opacity = '0';
+
+      confettiContainer.appendChild(confetti);
+
+      // Remover después de la animación
+      setTimeout(() => {
+        if (confetti.parentNode) {
+          confetti.parentNode.removeChild(confetti);
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>
