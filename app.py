@@ -146,17 +146,13 @@ def validate_order(table_name, item_type='numeros'):
 
 @app.route("/")
 def index():
-    # Obtener números
+    # Generar siempre nuevos números (6 números aleatorios)
+    generate_random_items('items', 'numeros', 6)
     numeros = get_items_from_table('items')
-    if not numeros:
-        generate_random_items('items', 'numeros', 10)
-        numeros = get_items_from_table('items')
     
-    # Obtener letras
+    # Generar siempre nuevas letras
+    generate_random_items('letras', 'letras', 5)
     letras = get_items_from_table('letras')
-    if not letras:
-        generate_random_items('letras', 'letras', 5)
-        letras = get_items_from_table('letras')
 
     return render_template("index.html", numeros=numeros, letras=letras)
 
@@ -203,16 +199,16 @@ def ordenar_letras():
 @app.route("/nuevos-numeros")
 def nuevos_numeros():
     """Generar nuevos números aleatorios"""
-    generate_random_items('items', 'numeros', 10)
-    items = get_items_from_table('items')
-    return render_template("components/contenedor_numeros.html", items=items, columna="pendiente", tipo="numeros")
+    generate_random_items('items', 'numeros', 6)
+    numeros = get_items_from_table('items')
+    return render_template("components/contenedor_numeros.html", numeros=numeros, columna="pendiente", tipo="numeros")
 
 @app.route("/nuevas-letras")
 def nuevas_letras():
     """Generar nuevas letras aleatorias"""
     generate_random_items('letras', 'letras', 5)
-    items = get_items_from_table('letras')
-    return render_template("components/contenedor_letras.html", items=items, columna="pendiente", tipo="letras")
+    letras = get_items_from_table('letras')
+    return render_template("components/contenedor_letras.html", letras=letras, columna="pendiente", tipo="letras")
 
 # Para poder acceder a la app desde cualquier dispositivo en la red
 if __name__ == "__main__":
